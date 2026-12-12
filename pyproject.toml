@@ -85,18 +85,18 @@ lint.select = [
 ]
 lint.ignore = [
     "assert",
-    "boolean-type-hint-positional-argument",
-    "exec-builtin",
+    "boolean-annotated-positional-parameter",
+    "exec",
     "import-outside-top-level",
     "magic-value-comparison",
     "module-import-not-at-top-of-file",
     "quoted-annotation",
     "single-line-implicit-string-concatenation",
     "suspicious-non-cryptographic-random-usage",
-    "too-many-arguments",
     "too-many-branches",
     "too-many-locals",
-    "too-many-positional-arguments",
+    "too-many-parameters",
+    "too-many-positional-parameters",
     "too-many-return-statements",
     "too-many-statements",
 ]

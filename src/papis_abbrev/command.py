@@ -135,7 +135,7 @@ def cli_bibtex(bibfile: str, outfile: str | None) -> None:
     docs = [from_bibtex(d) for d in bibtex_to_dict(bibfile)]
     abbreviate(docs, journal_key="journal")
 
-    from papis.bibtex import to_bibtex
+    from papis.exporters.bibtex import to_bibtex
 
     if outfile is None:
         click.echo("\n\n".join(to_bibtex(doc) for doc in docs))
