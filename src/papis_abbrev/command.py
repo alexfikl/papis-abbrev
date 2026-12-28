@@ -118,6 +118,42 @@ def cli_add(
 # {{{ bibtex
 
 
+def restore_title_braces(docs: list[Document], bibfile: str) -> None:
+    """Restore case protection only when Papis changed nothing else."""
+    import bibtexparser
+
+    if hasattr(bibtexparser, "parse_file"):
+        entries = bibtexparser.parse_file(bibfile).entries
+    else:
+        # Match the bibtexparser 1.x settings used by Papis.
+        parser = bibtexparser.bparser.BibTexParser(ignore_nonstandard_types=False)
+        with open(bibfile, encoding="utf-8") as inf:
+            entries = parser.parse(inf.read(), partial=True).entries
+
+    # Citation keys can repeat. Match by position as well as key.
+    if len(entries) != len(docs):
+        return
+
+    unbrace = str.maketrans("", "", "{}")
+    for doc, entry in zip(docs, entries, strict=True):
+        ref = doc.get("ref")
+        if not ref or ref != entry["ID"] or "title" not in entry:
+            continue
+
+        title = doc.get("title")
+        raw = entry["title"]
+        if not isinstance(title, str) or not title:
+            continue
+        if not isinstance(raw, str) or "{" not in raw or "\\" in raw:
+            continue
+
+        # Match either whitespace convention used by Papis.
+        for candidate in (raw.replace("\n", " "), " ".join(raw.split())):
+            if candidate.translate(unbrace) == title.translate(unbrace):
+                doc["title"] = candidate
+                break
+
+
 @cli.command("bibtex")
 @click.help_option("--help", "-h")
 @click.argument("bibfile", type=click.Path(), required=True)
@@ -133,6 +169,7 @@ def cli_bibtex(bibfile: str, outfile: str | None) -> None:
     from papis.bibtex import bibtex_to_dict
 
     docs = [from_bibtex(d) for d in bibtex_to_dict(bibfile)]
+    restore_title_braces(docs, bibfile)
     abbreviate(docs, journal_key="journal")
 
     from papis.exporters.bibtex import to_bibtex
