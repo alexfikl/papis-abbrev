@@ -6,7 +6,7 @@ requires = [
 
 [project]
 name = "papis-abbrev"
-version = "0.2.0"
+version = "0.3.0"
 description = "Papis plugin that abbreviates journals according to LWTA"
 readme = "README.rst"
 keywords = [
@@ -19,7 +19,7 @@ maintainers = [
 authors = [
     { name = "Alexandru Fikl", email = "alexfikl@gmail.com" },
 ]
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Environment :: Console",
@@ -29,11 +29,10 @@ classifiers = [
     "Operating System :: POSIX",
     "Operating System :: Unix",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Topic :: Utilities",
 ]
 dependencies = [
